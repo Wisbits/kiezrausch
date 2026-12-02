@@ -1,4 +1,4 @@
-# Generated manually for the first Kiezrausch Django model.
+# Generated manually for the first kiezrausch Django model.
 
 from django.db import migrations, models
 

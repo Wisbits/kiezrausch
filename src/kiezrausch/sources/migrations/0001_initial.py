@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ("bvvs", "0002_seed_berlin_bvvs"),
+        ("bvvs", "0001_initial"),
         ("pipelines", "0001_initial"),
     ]
 

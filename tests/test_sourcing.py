@@ -91,7 +91,7 @@ def test_changes_and_deletion_preserve_earlier_versions(bvv):
 
 
 def test_steps_refuse_sources_that_are_not_enabled(db):
-    other = BVV.objects.get(name="Mitte")  # seeded by migration
+    other = BVV.objects.create(name="Mitte")
     with pytest.raises(ValueError, match="not an enabled source"):
         run_step("download_pdfs", other, {})
 
