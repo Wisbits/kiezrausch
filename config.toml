@@ -1,0 +1,119 @@
+# The configuration of the Berlin instance, the maintainer's worked example.
+#
+#   config.toml   this file: city, AI provider and model, topics, councils
+#   .env          secrets and server values (API keys, secret key); never committed
+#   settings.py   framework internals; not for forks to edit
+#
+# Forks: replace this file with a copy of config.example.toml and edit that. To
+# use another file for one run, set KIEZRAUSCH_CONFIG. After changing
+# [[sources]], run:
+#   uv run python manage.py sync_sources
+
+[instance]
+city = "Berlin"                  # added to place lookups, e.g. "Ostbahnhof, Pankow, Berlin"
+timezone = "Europe/Berlin"       # a name from the IANA time zone list
+user_agent = "Kiezrausch/0.1 (civic data prototype, Berlin)"  # sent with every OParl request
+
+# The AI provider and the model our extraction prompts were verified against.
+# Only "anthropic" is supported. The spend limits apply to every run;
+# `pipeline --max-usd` sets another one for a single run. KIEZRAUSCH_EXTRACTION_MODEL
+# in .env overrides the model for local experiments (a warning is logged at
+# startup). The API key stays in .env.
+[llm]
+provider = "anthropic"
+model = "claude-haiku-4-5"
+max_usd_findings = 7.5   # estimated spend (USD) at which one findings run stops
+max_usd_topics = 0.5     # the same for one topics run
+
+# The fixed topics the classifier chooses from (one or two per paper). Must
+# include "Sonstiges": the topic prompt falls back to it.
+[topics]
+names = [
+    "Verkehr & Mobilität",
+    "Bauen & Wohnen",
+    "Grün & Umwelt",
+    "Schule & Kita",
+    "Soziales & Gesundheit",
+    "Kultur & Freizeit",
+    "Sport",
+    "Sicherheit & Ordnung",
+    "Wirtschaft & Arbeit",
+    "Beteiligung & Bezirkspolitik",
+    "Verwaltung & Finanzen",
+    "Sonstiges",
+]
+
+# One [[sources]] block per council. Only blocks with enabled = true can be
+# processed. api_url is the council's OParl System endpoint (https only).
+
+[[sources]]
+name = "Charlottenburg-Wilmersdorf"
+website_url = "https://www.berlin.de/ba-charlottenburg-wilmersdorf/politik/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-charlottenburg-wilmersdorf.de/oi/oparl/1.0/system.asp"
+enabled = false
+
+[[sources]]
+name = "Friedrichshain-Kreuzberg"
+website_url = "https://www.berlin.de/ba-friedrichshain-kreuzberg/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-friedrichshain-kreuzberg.de/oi/oparl/1.0/system.asp"
+enabled = true
+
+[[sources]]
+name = "Lichtenberg"
+website_url = "https://www.berlin.de/ba-lichtenberg/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-lichtenberg.de/oi/oparl/1.0/system.asp"
+enabled = false
+
+[[sources]]
+name = "Marzahn-Hellersdorf"
+website_url = "https://www.berlin.de/ba-marzahn-hellersdorf/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-marzahn-hellersdorf.de/oi/oparl/1.1/system.asp"
+enabled = false
+
+[[sources]]
+name = "Mitte"
+website_url = "https://www.berlin.de/ba-mitte/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-mitte.de/oi/oparl/1.0/system.asp"
+enabled = false
+
+[[sources]]
+name = "Neukölln"
+website_url = "https://www.berlin.de/ba-neukoelln/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-neukoelln.de/oi/oparl/1.0/system.asp"
+enabled = false
+
+[[sources]]
+name = "Pankow"
+website_url = "https://www.berlin.de/ba-pankow/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-pankow.de/oi/oparl/1.0/system.asp"
+enabled = true
+
+[[sources]]
+name = "Reinickendorf"
+website_url = "https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-reinickendorf.de/oi/oparl/1.0/system.asp"
+enabled = false
+
+[[sources]]
+name = "Spandau"
+website_url = "https://www.berlin.de/ba-spandau/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = ""  # no OParl endpoint known, so it cannot be enabled
+enabled = false
+
+[[sources]]
+name = "Steglitz-Zehlendorf"
+website_url = "https://www.berlin.de/ba-steglitz-zehlendorf/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-steglitz-zehlendorf.de/oi/oparl/1.0/system.asp"
+enabled = false
+
+[[sources]]
+name = "Tempelhof-Schöneberg"
+website_url = "https://www.berlin.de/ba-tempelhof-schoeneberg/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-tempelhof-schoeneberg.de/oi/oparl/1.0/system.asp"
+enabled = false
+
+[[sources]]
+name = "Treptow-Köpenick"
+website_url = "https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/bezirksverordnetenversammlung/"
+api_url = "https://www.sitzungsdienst-treptow-koepenick.de/oi/oparl/1.0/system.asp"
+enabled = false

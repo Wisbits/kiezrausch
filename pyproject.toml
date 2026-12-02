@@ -1,0 +1,35 @@
+[project]
+name = "kiezrausch"
+version = "0.1.0"
+description = "Reads council papers through OParl and drafts traceable findings, topics and places from them."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=0.69",
+    "django>=5.2,<6",
+    "django-ninja>=1.4",
+    "httpx>=0.28",
+    "pydantic>=2.13",
+    "pypdf>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Wisbits/kiezrausch"
+Source = "https://github.com/Wisbits/kiezrausch"
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.0",
+    "pytest>=9.1.1",
+    "pytest-django>=4.11",
+    "ruff>=0.15.22",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "kiezrausch.settings"
+testpaths = ["tests"]
