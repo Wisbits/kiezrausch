@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Django management entry point for Kiezrausch."""
+"""Django management entry point for kiezrausch."""
 
 from __future__ import annotations
 

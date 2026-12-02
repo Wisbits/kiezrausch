@@ -23,7 +23,7 @@ USAGE = {"model": MODEL, "input_tokens": 10_000, "output_tokens": 0}
 
 @pytest.fixture
 def bvv(db):
-    return BVV.objects.get(name="Pankow")
+    return BVV.objects.get_or_create(name="Pankow")[0]
 
 
 def add_papers(bvv, count, text="=== Seite 1 ===\nText"):

@@ -1,1 +1,1 @@
-"""Kiezrausch."""
+"""kiezrausch."""

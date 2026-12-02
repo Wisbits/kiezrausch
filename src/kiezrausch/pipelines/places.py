@@ -1,4 +1,4 @@
-"""Step: resolve the places named in extraction outputs to map points."""
+"""Step: resolve the places named in extraction outputs to coordinates."""
 
 from __future__ import annotations
 

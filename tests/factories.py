@@ -9,7 +9,8 @@ from kiezrausch.sources.models import File, FileVersion, Paper, PaperFile, Paper
 def make_output(output, file_url="https://x.example/file/1"):
     attempt = PipelineAttempt.objects.create(step="test", step_version=1)
     paper = Paper.objects.create(
-        bvv=BVV.objects.get(name="Pankow"), oparl_id="https://x.example/p/1"
+        bvv=BVV.objects.get_or_create(name="Pankow")[0],
+        oparl_id="https://x.example/p/1",
     )
     version = PaperVersion.objects.create(
         paper=paper, attempt=attempt, content_hash="1", reference="IX-1",
