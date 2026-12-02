@@ -20,7 +20,7 @@ def test_the_committed_configs_load(tmp_path):
     assert berlin.enabled_names == ("Friedrichshain-Kreuzberg", "Pankow")
     # What a fork copies: it loads once the fork names itself in user_agent.
     example = (ROOT / "config.example.toml").read_text()
-    with pytest.raises(ConfigError, match="user_agent"):
+    with pytest.raises(ConfigError, match="user_agent is empty"):
         load_config(ROOT / "config.example.toml")
     filled = tmp_path / "config.toml"
     filled.write_text(example.replace('user_agent = ""', 'user_agent = "fork/1.0"'))
