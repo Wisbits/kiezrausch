@@ -31,10 +31,13 @@ class ExtractionOutputAdmin(ReadOnlyAdmin):
     exclude = ("output",)
     readonly_fields = ("formatted_output",)
 
+    class Media:
+        css = {"all": ("extractions/admin.css",)}
+
     @admin.display(description="Output")
     def formatted_output(self, obj: ExtractionOutput) -> str:
         pretty = json.dumps(obj.output, ensure_ascii=False, indent=2)
-        return format_html('<pre style="white-space: pre-wrap">{}</pre>', pretty)
+        return format_html('<pre class="extraction-output">{}</pre>', pretty)
 
 
 @admin.register(PlaceResolution)

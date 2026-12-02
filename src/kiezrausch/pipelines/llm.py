@@ -34,8 +34,10 @@ class CallFailed(RuntimeError):
         self.usage = usage
 
 
-def api_key_set() -> bool:
-    return bool(os.environ.get(API_KEY_ENV))
+def require_api_key() -> None:
+    """Refuse to start a model step without an API key."""
+    if not os.environ.get(API_KEY_ENV):
+        raise ValueError(f"{API_KEY_ENV} is not set; it belongs in .env.")
 
 
 def _get_client() -> anthropic.Anthropic:

@@ -11,10 +11,13 @@ from typing import Any
 from django.conf import settings
 
 from kiezrausch.bvvs.models import BVV
-from kiezrausch.pipelines import extraction, places, sourcing, topics
+from kiezrausch.pipelines import extraction, llm, places, sourcing, topics
 from kiezrausch.pipelines.models import PipelineAttempt
 
 Step = Callable[[BVV, dict[str, Any]], PipelineAttempt]
+
+# Steps that call the model; they need an API key before they start.
+LLM_STEPS = frozenset({"extract_findings", "classify_topics"})
 
 STEPS: dict[str, Step] = {
     "ingest_papers": lambda bvv, o: sourcing.ingest_papers(
@@ -60,4 +63,6 @@ def run_step(name: str, bvv: BVV, options: dict[str, Any]) -> PipelineAttempt:
             f"{bvv} is not an enabled source in config.toml "
             f"({', '.join(settings.ENABLED_SOURCES) or 'none enabled'})."
         )
+    if name in LLM_STEPS:
+        llm.require_api_key()
     return STEPS[name](bvv, options)

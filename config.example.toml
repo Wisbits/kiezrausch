@@ -13,7 +13,10 @@
 [instance]
 city = "Berlin"                  # added to place lookups, e.g. "Ostbahnhof, Pankow, Berlin"
 timezone = "Europe/Berlin"       # a name from the IANA time zone list
-user_agent = "Kiezrausch/0.1 (civic data prototype, Berlin)"  # sent with every OParl request
+# Sent with every OParl and Nominatim request. Required: the app won't start
+# while it's empty. Name your instance and give a contact, as
+# <name>/<version> (+<contact URL or address>).
+user_agent = ""
 
 # The AI provider and the model our extraction prompts were verified against.
 # Only "anthropic" is supported. The spend limits apply to every run;

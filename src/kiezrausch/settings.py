@@ -171,4 +171,3 @@ if EXTRACTION_MODEL != CONFIG.llm.model:
         EXTRACTION_MODEL,
         CONFIG.llm.model,
     )
-LOGIN_URL = "admin:login"
