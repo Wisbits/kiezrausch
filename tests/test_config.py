@@ -14,11 +14,17 @@ INSTANCE = (
 TWICE = '[[sources]]\nname = "A"\nenabled = false\n'
 
 
-def test_the_committed_configs_load():
+def test_the_committed_configs_load(tmp_path):
     berlin = load_config(ROOT / "config.toml")  # Berlin, the worked example
     assert berlin.instance.city == "Berlin"
     assert berlin.enabled_names == ("Friedrichshain-Kreuzberg", "Pankow")
-    assert load_config(ROOT / "config.example.toml").sources  # what a fork copies
+    # What a fork copies: it loads once the fork names itself in user_agent.
+    example = (ROOT / "config.example.toml").read_text()
+    with pytest.raises(ConfigError, match="user_agent"):
+        load_config(ROOT / "config.example.toml")
+    filled = tmp_path / "config.toml"
+    filled.write_text(example.replace('user_agent = ""', 'user_agent = "fork/1.0"'))
+    assert load_config(filled).sources
     assert berlin.llm.provider == "anthropic" and berlin.llm.model
 
 

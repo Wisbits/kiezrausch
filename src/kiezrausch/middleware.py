@@ -6,16 +6,17 @@ from collections.abc import Callable
 
 from django.http import HttpRequest, HttpResponse
 
-# Nothing loads from, or posts to, another origin (hard rule: no third-party
-# CDNs, fonts or maps). Inline scripts and styles are still allowed because the
-# templates use them; dropping 'unsafe-inline' needs nonces or external files.
+# Only the Django admin is served. It loads every script and stylesheet from a
+# file, so no inline scripts or styles are allowed, and nothing loads from, or
+# posts to, another origin.
+# Edge case: an admin that sets both actions_on_top and actions_on_bottom to
+# False gets an inline <style> from Django that this policy blocks (cosmetic).
 CONTENT_SECURITY_POLICY = "; ".join(
     [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline'",
-        "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' data: blob:",
-        "worker-src 'self' blob:",
+        "script-src 'self'",
+        "style-src 'self'",
+        "img-src 'self'",
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
