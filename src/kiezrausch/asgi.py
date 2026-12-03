@@ -1,4 +1,4 @@
-"""ASGI configuration for Kiezrausch."""
+"""ASGI configuration for kiezrausch."""
 
 from __future__ import annotations
 

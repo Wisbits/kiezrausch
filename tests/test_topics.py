@@ -23,7 +23,7 @@ def setup(monkeypatch, db):
         return {"topics": ["Verkehr & Mobilität"]}, USAGE
 
     monkeypatch.setattr(llm, "extract_structured", reply)
-    return BVV.objects.get(name="Pankow"), calls
+    return BVV.objects.get_or_create(name="Pankow")[0], calls
 
 
 def test_topics_are_assigned_once_and_appended_on_rerun(setup):

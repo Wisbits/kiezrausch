@@ -1,4 +1,4 @@
-"""WSGI configuration for Kiezrausch."""
+"""WSGI configuration for kiezrausch."""
 
 from __future__ import annotations
 

@@ -1,4 +1,8 @@
-"""Machine-produced intermediate outputs. Nothing here is reviewed or public."""
+"""Machine outputs of the extraction steps, and their human reviews.
+
+The extraction models hold what the pipeline produced. ``OutputReview`` stores a
+human verdict apart from the output it judges; the pipeline never writes one.
+"""
 
 from django.conf import settings
 from django.db import models
@@ -101,7 +105,7 @@ class OutputReview(models.Model):
 
 
 class PlaceResolution(models.Model):
-    """Where one place finding of an output sits on the map. Append-only.
+    """Where one place finding of an output is located (its coordinates). Append-only.
 
     The latest row per ``(output, finding_index)`` wins. The original wording,
     the query, all candidates and the chosen point's precision stay visible.

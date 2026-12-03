@@ -10,7 +10,14 @@ import tomllib
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 
 
 class ConfigError(RuntimeError):
@@ -24,7 +31,17 @@ class _Section(BaseModel):
 class Instance(_Section):
     city: str = Field(min_length=1)
     timezone: str = Field(min_length=1)
-    user_agent: str = Field(min_length=1)
+    user_agent: str
+
+    @field_validator("user_agent")
+    @classmethod
+    def _user_agent_named(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError(
+                "user_agent is empty; name your instance and give a contact, as "
+                '"<name>/<version> (+<contact URL or address>)"'
+            )
+        return value
 
     @model_validator(mode="after")
     def _timezone_exists(self) -> Instance:
